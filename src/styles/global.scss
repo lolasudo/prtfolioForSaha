@@ -1,0 +1,63 @@
+/* === Глобальные стили === */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inika', serif;
+  overflow: hidden;
+
+  background-color: #000;
+  background-image: url('../assets/SAHA.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Header и Footer фиксированные */
+header, footer {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+header {
+  top: 0;
+}
+
+footer {
+  bottom: 0;
+}
+
+.mainContent {
+  flex: 1 1 auto;
+  margin-top: var(--header-height, 140px);
+  margin-bottom: var(--footer-height, 70px);
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    margin-top: var(--header-height-mobile, 110px);
+    margin-bottom: var(--footer-height-mobile, 60px);
+  }
+}

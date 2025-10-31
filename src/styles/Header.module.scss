@@ -1,0 +1,79 @@
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 140px;
+  padding-top: env(safe-area-inset-top);
+
+  .welcomeBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    .title {
+      font-family: 'Inika', serif;
+      font-weight: 400; // ✅ обычная толщина
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      font-size: 36px;
+      line-height: 46px;
+
+      .line1 { display: block; }
+      .line2 {
+        display: block;
+        transform: translateX(60px);
+        transition: transform 0.3s ease;
+      }
+    }
+
+    .logo {
+      width: 80px;
+      margin-top: 8px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      transition: transform 0.3s ease;
+
+      &:hover { transform: scale(1.15); }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@media (min-width: 1024px) {
+  .header .welcomeBlock .title {
+    font-size: 40px;
+    line-height: 52px;
+    font-weight: 400; // ✅ обычная толщина
+    .line2 { transform: translateX(90px); }
+  }
+  .header .welcomeBlock .logo {
+    width: 90px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header .welcomeBlock .title {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 400; // ✅ обычная толщина
+    .line2 { transform: translateX(40px); }
+  }
+  .header .welcomeBlock .logo {
+    width: 70px;
+    margin-top: 6px;
+  }
+}

@@ -1,0 +1,242 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  position: relative;
+  background: url("../assets/InfoBackround.jpg") center/cover no-repeat;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  max-width: 1200px;
+  width: 90%;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  width: 30px;
+  height: 30px;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  img {
+    transform: rotate(45deg);
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+  }
+}
+
+.SAHA {
+  display: flex;
+  min-height: 400px;
+  align-items: center;
+
+  .frame {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .hi-my-name-is {
+    font-family: 'Inika', serif;
+    font-size: 24px;
+    line-height: 1.4;
+    color: #FFFFFF;
+    margin: 0 0 20px 0;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .element-wrapper {
+    display: flex;
+    justify-content: center; // ❤️ остаётся по центру
+    margin: 20px 0;
+  }
+
+  .element {
+    width: 80px;
+    height: 72px;
+    transform: rotate(-3deg);
+    object-fit: contain;
+  }
+
+  .text-wrapper {
+    font-family: 'Inika', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #FFFFFF;
+    margin: 0 0 25px 0;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .contact-info {
+    font-family: 'Inika', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #FFFFFF;
+    margin: 0;
+    font-weight: 400;
+    text-align: left;
+
+    p {
+      margin: 0 0 8px 0;
+      &:last-child { margin-bottom: 0; }
+    }
+
+    a {
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid transparent;
+
+      &:hover { color: #F0F0F0; border-bottom: 1px solid #FFFFFF; }
+      &:visited { color: #FFFFFF; }
+      &:focus { outline: 1px solid #FFFFFF; outline-offset: 2px; }
+    }
+
+    .email-text {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      border-bottom: 1px solid transparent;
+
+      &:hover { color: #F0F0F0; border-bottom: 1px solid #FFFFFF; }
+      &.copied { color: #e2e9ee; }
+
+      .copy-notification {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: #d2e0ef;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+        animation: fadeInOut 2s ease-in-out;
+      }
+    }
+  }
+
+  .photo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center; // Фото остаётся по центру
+    padding: 40px;
+    min-width: 300px;
+    text-align: center;
+  }
+
+  .photo {
+    width: 100%;
+    max-width: 250px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+// Десктоп
+@media (min-width: 1024px) {
+  .modal { max-width: 800px; }
+  .SAHA { .frame { padding: 50px 40px; } .photo-wrapper { min-width: 280px; } }
+}
+
+// Планшеты
+@media (max-width: 1023px) and (min-width: 768px) {
+  .modal { max-width: 700px; }
+  .SAHA {
+    .frame { padding: 35px 25px; text-align: left; }
+    .hi-my-name-is { font-size: 22px; text-align: left; }
+    .text-wrapper { font-size: 18px; text-align: left; }
+    .contact-info { font-size: 16px; text-align: left; }
+    .photo-wrapper { min-width: 250px; padding: 30px; text-align: center; }
+    .element-wrapper { justify-content: center; } // ❤️ иконка по центру
+    .photo { max-width: 220px; height: 280px; }
+  }
+}
+
+// Большие телефоны
+@media (max-width: 767px) and (min-width: 600px) {
+  .modal { max-width: 550px; }
+  .SAHA {
+    .frame { padding: 30px 25px; text-align: left; }
+    .hi-my-name-is { font-size: 20px; text-align: left; }
+    .text-wrapper { font-size: 17px; text-align: left; }
+    .contact-info { font-size: 15px; text-align: left; }
+    .element { width: 70px; height: 63px; }
+    .photo-wrapper { min-width: 200px; padding: 25px; text-align: center; }
+    .element-wrapper { justify-content: center; } // ❤️ центр иконки
+    .photo { max-width: 180px; height: 240px; }
+  }
+}
+
+// Телефоны до 599px
+@media (max-width: 599px) {
+  .overlay { padding: 15px; }
+  .modal { width: 95%; max-width: 400px; }
+  .SAHA {
+    flex-direction: column;
+    .frame { padding: 60px 25px 30px; order: 2; text-align: left; }
+    .photo-wrapper { order: 1; padding: 30px 25px 0; min-width: auto; text-align: center; }
+    .photo { max-width: 160px; height: 200px; }
+    .hi-my-name-is { font-size: 18px; margin-bottom: 15px; text-align: left; }
+    .text-wrapper { font-size: 16px; margin-bottom: 20px; text-align: left; }
+    .contact-info { font-size: 14px; text-align: left;
+      .email-text .copy-notification { top: -20px; font-size: 11px; }
+    }
+    .element { width: 60px; height: 54px; }
+    .element-wrapper { justify-content: center; } // ❤️ иконка по центру
+  }
+  .closeBtn { top: 15px; right: 15px; img { width: 20px; height: 20px; } }
+}
+
+// Очень маленькие телефоны
+@media (max-width: 374px) {
+  .SAHA {
+    .frame { padding: 50px 20px 25px; text-align: left; }
+    .photo { max-width: 140px; height: 180px; }
+    .hi-my-name-is { font-size: 16px; text-align: left; }
+    .text-wrapper { font-size: 15px; text-align: left; }
+    .contact-info { font-size: 13px; text-align: left;
+      .email-text .copy-notification { top: -18px; font-size: 10px; }
+    }
+    .element-wrapper { justify-content: center; } // ❤️ центр иконки
+  }
+}
